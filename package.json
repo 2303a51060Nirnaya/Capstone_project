@@ -1,0 +1,21 @@
+{
+  "name": "quantum-trade",
+  "version": "2.1.0",
+  "description": "Quantum Trade - AVQRL-PO Intelligent Stock Trading & Portfolio Platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -l 8080 -s .",
+    "dev": "python server.py"
+  },
+  "keywords": [
+    "quantum-trade",
+    "trading",
+    "stock-market",
+    "quantum-computing",
+    "reinforcement-learning",
+    "portfolio-optimization",
+    "avqrl"
+  ],
+  "author": "Mula Nirnaya, Mohammed Ali Shaik, Yamsani Sai prasanna, Methuku Hindu, Pabbu Srivarsha",
+  "license": "MIT"
+}

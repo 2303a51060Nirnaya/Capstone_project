@@ -1,0 +1,76 @@
+/* =====================================================
+   Groww Responsive Breakpoints
+   ===================================================== */
+
+@media (max-width: 1200px) {
+    .indices-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .content-columns,
+    .terminal-layout {
+        grid-template-columns: 1fr;
+    }
+    .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .hero-action-box {
+        width: 100%;
+        flex-direction: row;
+    }
+    .quantum-interactive-grid {
+        grid-template-columns: 1fr;
+    }
+    .full-span-card {
+        grid-column: span 1;
+    }
+    .portfolio-dashboard-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav-container {
+        padding: 0 16px;
+        gap: 16px;
+    }
+    .category-tabs {
+        display: none; /* Move to mobile bottom nav or overflow */
+    }
+    .stock-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .tech-stats-strip {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .depth-and-tape-row {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+    .groww-main {
+        padding: 14px;
+    }
+    .indices-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-stats {
+        gap: 16px;
+    }
+    .hero-title {
+        font-size: 1.4rem;
+    }
+    .hero-action-box {
+        flex-direction: column;
+    }
+    .tech-stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .groww-search {
+        display: none;
+    }
+    .sector-grid-groww {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

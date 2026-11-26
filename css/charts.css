@@ -1,0 +1,36 @@
+/* =====================================================
+   Groww Chart Container & Canvas Enhancements
+   ===================================================== */
+
+.chart-canvas-box {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    overflow: hidden;
+}
+
+#growwMainChart {
+    width: 100%;
+    background: transparent;
+}
+
+#growwVolumeChart {
+    width: 100%;
+    background: transparent;
+}
+
+.chart-wrapper-line,
+.chart-wrapper-convergence,
+.chart-wrapper-weights,
+.chart-wrapper-state,
+.chart-wrapper-scatter,
+.chart-wrapper-reward {
+    width: 100%;
+    position: relative;
+    background: transparent;
+}
+
+canvas {
+    max-width: 100%;
+    display: block;
+}

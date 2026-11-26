@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Trade | AVQRL-PO Intelligent Stock Trading & Portfolio Platform</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/groww.css">
+    <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Top Navigation Bar (Groww & Quantum Trade Style) -->
+    <header class="groww-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="#" class="brand-link" onclick="switchPage('explore'); return false;">
+                    <div class="brand-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="36" height="36" rx="10" fill="url(#qtGrad)"/>
+                            <path d="M10 23L16 16L20 20L26 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="26" cy="12" r="2.8" fill="#00FFB2"/>
+                            <defs>
+                                <linearGradient id="qtGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#00D09C"/>
+                                    <stop offset="100%" stop-color="#5367FF"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">Quantum<span class="brand-accent">Trade</span></span>
+                        <span class="brand-tag">AVQRL-PO</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Primary Navigation Tabs -->
+            <nav class="category-tabs">
+                <button class="cat-tab active" data-page="explore"><i class="fas fa-compass"></i> Explore</button>
+                <button class="cat-tab" data-page="stocks"><i class="fas fa-arrow-trend-up"></i> Stocks</button>
+                <button class="cat-tab" data-page="trading"><i class="fas fa-chart-line"></i> Terminal</button>
+                <button class="cat-tab" data-page="quantum"><i class="fas fa-atom"></i> Quantum AI</button>
+                <button class="cat-tab" data-page="portfolio"><i class="fas fa-wallet"></i> Portfolio & Orders</button>
+                <button class="cat-tab" data-page="profile"><i class="fas fa-user-circle"></i> Profile</button>
+                <button class="cat-tab" data-page="customer"><i class="fas fa-headset"></i> Customer Care</button>
+            </nav>
+
+            <!-- Search Bar -->
+            <div class="groww-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="globalSearch" placeholder="Search stocks (AAPL, NVDA, MSFT)..." autocomplete="off">
+                <span class="search-badge">Ctrl+K</span>
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <!-- Right Actions: Real/Demo Switcher + Wallet + Add Money + Profile -->
+            <div class="nav-right">
+                <!-- Real / Demo Account Switcher -->
+                <div class="account-mode-switcher" title="Switch between Real Account and Demo Paper Trading">
+                    <button class="ams-btn" id="btnModeReal" onclick="setWalletMode('real')">Real</button>
+                    <button class="ams-btn active" id="btnModeDemo" onclick="setWalletMode('demo')">Demo</button>
+                </div>
+
+                <!-- Wallet Pill with Add Money CTA -->
+                <div class="wallet-badge" id="walletBadge">
+                    <div class="wallet-info-part" onclick="openAddMoneyModal()" title="Click to Add Money">
+                        <span class="wallet-label" id="walletLabel">DEMO CASH</span>
+                        <span class="wallet-amount" id="availableCashDisplay">$500,000</span>
+                    </div>
+                    <button class="btn-add-funds" onclick="openAddMoneyModal()" title="Deposit Funds to Wallet">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+
+                <!-- Theme Switcher -->
+                <button class="icon-btn" id="themeToggleBtn" title="Switch Theme (Light/Dark)">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <!-- User Profile Trigger -->
+                <div class="user-profile" onclick="switchPage('profile')">
+                    <div class="user-avatar">
+                        <span>NM</span>
+                    </div>
+                    <div class="user-info-text">
+                        <span class="user-name">Nirnaya Mula</span>
+                        <span class="user-tier" id="userAccountTypeBadge">Demo Practice</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub-Navbar Ticker / Indices Strip -->
+    <div class="indices-strip">
+        <div class="strip-container">
+            <div class="index-pill" onclick="selectStock('AAPL')">
+                <span class="index-title">S&P 500</span>
+                <span class="index-price" id="spxTickerPrice">5,432.78</span>
+                <span class="index-change up">+0.84% <i class="fas fa-arrow-up"></i></span>
+            </div>
+            <div class="index-pill" onclick="selectStock('MSFT')">
+                <span class="index-title">NASDAQ 100</span>
+                <span class="index-price">17,245.32</span>
+                <span class="index-change up">+1.12% <i class="fas fa-arrow-up"></i></span>
+            </div>
+            <div class="index-pill" onclick="selectStock('NVDA')">
+                <span class="index-title">QUANTUM TRADE</span>
+                <span class="index-price highlight">21.68% ROI</span>
+                <span class="index-change quantum-up">Sharpe 1.82 <i class="fas fa-bolt"></i></span>
+            </div>
+            <div class="index-pill" onclick="selectStock('TSLA')">
+                <span class="index-title">DOW JONES</span>
+                <span class="index-price">39,872.99</span>
+                <span class="index-change down">-0.17% <i class="fas fa-arrow-down"></i></span>
+            </div>
+            <div class="index-pill" onclick="switchPage('quantum')">
+                <span class="index-title">S&P 500 VOLATILITY</span>
+                <span class="index-price">9.85% (AVQRL)</span>
+                <span class="index-change up">-4.36% Risk <i class="fas fa-shield-alt"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="groww-main">
+        <!-- ============================================================
+             PAGE 1: EXPLORE (Groww-style modern homepage)
+             ============================================================ -->
+        <section id="page-explore" class="page-view active">
+            <!-- Quantum Hero Spotlight Card -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <i class="fas fa-microchip"></i> QUANTUM TRADE &middot; SR UNIVERSITY RESEARCH
+                    </div>
+                    <h1 class="hero-title">Intelligent Quantum-Reinforced Stock Trading</h1>
+                    <p class="hero-subtitle">
+                        Empowered by the research paper <em>"A Variational Quantum Reinforcement Learning Framework for Adaptive Portfolio Optimization in Dynamic Financial Markets"</em>. Outperforming classical Markowitz MVO and Deep RL on the S&P 500 dataset (2010–2025).
+                    </p>
+                    <div class="hero-stats">
+                        <div class="hero-stat-item">
+                            <span class="hsi-label">Annualized Return</span>
+                            <span class="hsi-val text-green">21.68%</span>
+                            <span class="hsi-sub">vs 10.82% Markowitz</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="hsi-label">Sharpe Ratio</span>
+                            <span class="hsi-val text-blue">1.82</span>
+                            <span class="hsi-sub">vs 0.91 Classical</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="hsi-label">Max Drawdown</span>
+                            <span class="hsi-val text-green">-9.74%</span>
+                            <span class="hsi-sub">vs -18.65% Market</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="hsi-label">Portfolio Volatility</span>
+                            <span class="hsi-val text-purple">9.85%</span>
+                            <span class="hsi-sub">Minimum Risk Envelope</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-action-box">
+                    <button class="groww-btn btn-primary" onclick="switchPage('stocks')">
+                        <i class="fas fa-arrow-trend-up"></i> Explore All Stocks
+                    </button>
+                    <button class="groww-btn btn-outline" onclick="switchPage('quantum')">
+                        <i class="fas fa-atom"></i> Quantum Engine
+                    </button>
+                </div>
+            </div>
+
+            <!-- Market Indices Cards -->
+            <div class="section-header">
+                <h2>Market Overview & Indices</h2>
+                <span class="section-caption">Real-time S&P 500 simulated feed with technical indicators</span>
+            </div>
+
+            <div class="indices-grid">
+                <!-- Index Card 1 -->
+                <div class="groww-card index-card" onclick="selectStock('AAPL')">
+                    <div class="ic-top">
+                        <span class="ic-name">S&P 500 Index</span>
+                        <span class="ic-badge">SPX</span>
+                    </div>
+                    <div class="ic-value">5,432.78</div>
+                    <div class="ic-change up">
+                        <i class="fas fa-caret-up"></i> +45.23 (+0.84%)
+                    </div>
+                    <div class="mini-sparkline" id="spxSpark"></div>
+                </div>
+
+                <!-- Index Card 2 -->
+                <div class="groww-card index-card" onclick="selectStock('MSFT')">
+                    <div class="ic-top">
+                        <span class="ic-name">NASDAQ Composite</span>
+                        <span class="ic-badge">IXIC</span>
+                    </div>
+                    <div class="ic-value">17,245.32</div>
+                    <div class="ic-change up">
+                        <i class="fas fa-caret-up"></i> +128.56 (+0.75%)
+                    </div>
+                    <div class="mini-sparkline" id="nasdaqSpark"></div>
+                </div>
+
+                <!-- Index Card 3 -->
+                <div class="groww-card index-card" onclick="selectStock('TSLA')">
+                    <div class="ic-top">
+                        <span class="ic-name">Dow Jones</span>
+                        <span class="ic-badge">DJI</span>
+                    </div>
+                    <div class="ic-value">39,872.99</div>
+                    <div class="ic-change down">
+                        <i class="fas fa-caret-down"></i> -67.45 (-0.17%)
+                    </div>
+                    <div class="mini-sparkline" id="djiSpark"></div>
+                </div>
+
+                <!-- Index Card 4 -->
+                <div class="groww-card index-card highlight-card" onclick="switchPage('portfolio')">
+                    <div class="ic-top">
+                        <span class="ic-name">Quantum Trade Portfolio</span>
+                        <span class="ic-badge quantum">ACTIVE</span>
+                    </div>
+                    <div class="ic-value text-green" id="explorePortValue">$1,284,567.89</div>
+                    <div class="ic-change up">
+                        <i class="fas fa-caret-up"></i> +$12,456.78 (+0.98% Today)
+                    </div>
+                    <div class="mini-sparkline" id="portfolioSpark"></div>
+                </div>
+            </div>
+
+            <!-- Two-Column Layout -->
+            <div class="content-columns mt-6">
+                <!-- Left Column: Stocks Grid -->
+                <div class="col-left">
+                    <div class="filter-pills-row">
+                        <button class="pill-btn active" onclick="filterExploreList('all', this)">All Stocks</button>
+                        <button class="pill-btn" onclick="filterExploreList('gainers', this)">Top Gainers</button>
+                        <button class="pill-btn" onclick="filterExploreList('losers', this)">Top Losers</button>
+                        <button class="pill-btn" onclick="filterExploreList('quantum', this)">Quantum Strong Buy</button>
+                        <button class="pill-btn" onclick="filterExploreList('tech', this)">Technology</button>
+                    </div>
+
+                    <div class="stock-cards-grid" id="exploreStockGrid"></div>
+                </div>
+
+                <!-- Right Column: Quick Quantum Summary & Market News -->
+                <div class="col-right">
+                    <!-- AVQRL Recommended Asset Weights (Donut) -->
+                    <div class="groww-card">
+                        <div class="card-title-row">
+                            <h3><i class="fas fa-chart-pie text-purple"></i> AVQRL Asset Allocation</h3>
+                            <button class="link-btn" onclick="switchPage('portfolio')">See All</button>
+                        </div>
+                        <div class="chart-wrapper-donut">
+                            <canvas id="exploreDonutChart" width="220" height="220"></canvas>
+                        </div>
+                        <div class="allocation-chip-list" id="exploreDonutLegend"></div>
+                    </div>
+
+                    <!-- Live Sector Heatmap -->
+                    <div class="groww-card mt-4">
+                        <div class="card-title-row">
+                            <h3><i class="fas fa-layer-group text-green"></i> S&P 500 Sectors</h3>
+                            <span class="sub-text">12 Sectors</span>
+                        </div>
+                        <div class="sector-grid-groww" id="exploreSectorGrid"></div>
+                    </div>
+
+                    <!-- Market Insights -->
+                    <div class="groww-card mt-4">
+                        <div class="card-title-row">
+                            <h3><i class="fas fa-newspaper text-blue"></i> Market Updates</h3>
+                            <span class="live-dot-tag"><span class="dot"></span> Live</span>
+                        </div>
+                        <div class="news-list-groww" id="exploreNewsList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 2: DEDICATED STOCKS PAGE (Full Market Universe & Screener)
+             ============================================================ -->
+        <section id="page-stocks" class="page-view">
+            <div class="stocks-page-header">
+                <div>
+                    <h2><i class="fas fa-arrow-trend-up text-green"></i> S&P 500 Stock Market Universe</h2>
+                    <p>Live quotes, financial feature states $F_t = [R_t, M_t, V_t, TA_t]$, valuation ratios, and AVQRL signals.</p>
+                </div>
+                <div class="stocks-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="stocksPageFilterInput" placeholder="Filter stocks by symbol or company..." oninput="renderDedicatedStocksTable(this.value)">
+                </div>
+            </div>
+
+            <!-- Category Pills for Stocks Page -->
+            <div class="filter-pills-row mt-4">
+                <button class="pill-btn active" onclick="filterStocksPage('all', this)">All Stocks (16)</button>
+                <button class="pill-btn" onclick="filterStocksPage('tech', this)">Technology</button>
+                <button class="pill-btn" onclick="filterStocksPage('financials', this)">Financials</button>
+                <button class="pill-btn" onclick="filterStocksPage('consumer', this)">Consumer</button>
+                <button class="pill-btn" onclick="filterStocksPage('healthcare', this)">Healthcare</button>
+                <button class="pill-btn" onclick="filterStocksPage('energy', this)">Energy</button>
+                <button class="pill-btn" onclick="filterStocksPage('strong-buy', this)">Quantum Strong Buy</button>
+            </div>
+
+            <!-- Stocks Master Table -->
+            <div class="groww-card mt-4">
+                <div class="table-container">
+                    <table class="groww-table" id="dedicatedStocksTable">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Market Price</th>
+                                <th>1D Change</th>
+                                <th>52W High / Low</th>
+                                <th>Market Cap</th>
+                                <th>P/E Ratio</th>
+                                <th>Volume</th>
+                                <th>AVQRL Score</th>
+                                <th>Quantum Signal</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dedicatedStocksTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 3: TRADING TERMINAL
+             ============================================================ -->
+        <section id="page-trading" class="page-view">
+            <div class="terminal-layout">
+                <!-- Main Trading View -->
+                <div class="terminal-chart-col">
+                    <div class="groww-card">
+                        <!-- Header with Stock Info -->
+                        <div class="stock-header-strip">
+                            <div class="stock-identity">
+                                <div class="stock-logo-circle" id="tradeStockLogo">A</div>
+                                <div>
+                                    <h2 id="tradeStockFullName">Apple Inc.</h2>
+                                    <div class="stock-meta-tags">
+                                        <span class="stock-symbol-badge" id="tradeStockSymbol">AAPL</span>
+                                        <span class="meta-tag">NASDAQ</span>
+                                        <span class="meta-tag" id="tradeStockSector">Technology</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stock-live-pricing">
+                                <div class="live-price-big" id="tradeStockLivePrice">$178.56</div>
+                                <div class="live-change-pill up" id="tradeStockLiveChange">
+                                    <i class="fas fa-arrow-up"></i> +$2.34 (+1.33%)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart Controls -->
+                        <div class="chart-toolbar">
+                            <div class="timeframe-pills">
+                                <button class="tf-pill" onclick="changeTimeframe('1D', this)">1D</button>
+                                <button class="tf-pill active" onclick="changeTimeframe('1W', this)">1W</button>
+                                <button class="tf-pill" onclick="changeTimeframe('1M', this)">1M</button>
+                                <button class="tf-pill" onclick="changeTimeframe('1Y', this)">1Y</button>
+                                <button class="tf-pill" onclick="changeTimeframe('5Y', this)">5Y</button>
+                                <button class="tf-pill" onclick="changeTimeframe('ALL', this)">ALL</button>
+                            </div>
+                            <div class="chart-style-pills">
+                                <button class="cs-pill active" id="btnTypeCandle" onclick="setChartType('candle')" title="Candlestick Chart">
+                                    <i class="fas fa-chart-bar"></i> Candlestick
+                                </button>
+                                <button class="cs-pill" id="btnTypeArea" onclick="setChartType('area')" title="Clean Area Chart">
+                                    <i class="fas fa-chart-area"></i> Area
+                                </button>
+                            </div>
+                            <div class="chart-indicator-pills">
+                                <label class="ind-checkbox"><input type="checkbox" id="chkSMA" checked onchange="toggleIndicator('sma')"> SMA (20)</label>
+                                <label class="ind-checkbox"><input type="checkbox" id="chkEMA" onchange="toggleIndicator('ema')"> EMA (12)</label>
+                            </div>
+                        </div>
+
+                        <!-- TradingView Lightweight Chart Container -->
+                        <div class="chart-canvas-box">
+                            <div id="growwMainChart" style="width:100%; height:460px;"></div>
+                        </div>
+                        <div id="growwVolumeChart" style="width:100%; height:80px;"></div>
+
+                        <!-- Technical Summary Strip -->
+                        <div class="tech-stats-strip">
+                            <div class="tss-item"><span>52W High</span><strong>$199.62</strong></div>
+                            <div class="tss-item"><span>52W Low</span><strong>$124.17</strong></div>
+                            <div class="tss-item"><span>Volume</span><strong>52.3M</strong></div>
+                            <div class="tss-item"><span>P/E Ratio</span><strong>28.45</strong></div>
+                            <div class="tss-item"><span>Market Cap</span><strong>$2.78T</strong></div>
+                            <div class="tss-item"><span>RSI (14)</span><strong class="text-blue">62.4</strong></div>
+                            <div class="tss-item"><span>AVQRL Signal</span><strong class="text-green">STRONG BUY (87.3)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Market Depth & Order Book -->
+                    <div class="depth-and-tape-row mt-4">
+                        <div class="groww-card half-card">
+                            <div class="card-title-row">
+                                <h3><i class="fas fa-layer-group text-blue"></i> Market Depth</h3>
+                                <span class="spread-tag">Spread: $0.03</span>
+                            </div>
+                            <div class="clean-depth-table">
+                                <div class="depth-col bids-col">
+                                    <div class="depth-head"><span>Bid Size</span><span>Bid Price</span></div>
+                                    <div class="depth-rows" id="terminalBidsList"></div>
+                                </div>
+                                <div class="depth-col asks-col">
+                                    <div class="depth-head"><span>Ask Price</span><span>Ask Size</span></div>
+                                    <div class="depth-rows" id="terminalAsksList"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="groww-card half-card">
+                            <div class="card-title-row">
+                                <h3><i class="fas fa-history text-purple"></i> Time & Sales</h3>
+                                <span class="sub-text">Live executed orders</span>
+                            </div>
+                            <div class="clean-tape-table" id="terminalTapeList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Trading Ticket & AVQRL Signal -->
+                <div class="terminal-ticket-col">
+                    <div class="groww-card order-ticket-card">
+                        <!-- Account badge indicator inside ticket -->
+                        <div class="ticket-account-indicator" id="ticketAccountBadge">
+                            <i class="fas fa-shield-halved"></i> Using <strong>Demo Account Wallet</strong> ($500,000.00)
+                        </div>
+
+                        <!-- Action Tabs (Delivery / Intraday) -->
+                        <div class="product-type-tabs">
+                            <button class="prod-tab active" data-prod="delivery">Delivery</button>
+                            <button class="prod-tab" data-prod="intraday">Intraday (5x)</button>
+                        </div>
+
+                        <!-- Side Switcher (Buy / Sell) -->
+                        <div class="order-side-toggle">
+                            <button class="side-btn buy active" id="btnSideBuy" onclick="setTradeSide('buy')">BUY</button>
+                            <button class="side-btn sell" id="btnSideSell" onclick="setTradeSide('sell')">SELL</button>
+                        </div>
+
+                        <!-- Form Inputs -->
+                        <div class="ticket-form">
+                            <div class="form-field">
+                                <label>Order Type</label>
+                                <select id="ticketOrderType" class="groww-select" onchange="toggleLimitPriceField()">
+                                    <option value="market">Market Order</option>
+                                    <option value="limit">Limit Order</option>
+                                    <option value="stop">Stop-Loss Order</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field" id="limitPriceField" style="display:none;">
+                                <label>Limit Price ($)</label>
+                                <input type="number" id="ticketLimitPrice" class="groww-input" step="0.01" placeholder="178.50">
+                            </div>
+
+                            <div class="form-field">
+                                <div class="field-label-row">
+                                    <label>Shares / Quantity</label>
+                                    <span class="sub-label">Min: 1</span>
+                                </div>
+                                <div class="qty-stepper">
+                                    <button class="step-btn" onclick="stepQty(-10)">-10</button>
+                                    <button class="step-btn" onclick="stepQty(-1)">-1</button>
+                                    <input type="number" id="ticketQty" class="groww-input qty-input" value="10" min="1" oninput="recalcOrderTotal()">
+                                    <button class="step-btn" onclick="stepQty(1)">+1</button>
+                                    <button class="step-btn" onclick="stepQty(10)">+10</button>
+                                </div>
+                            </div>
+
+                            <!-- Quick Order Percentages -->
+                            <div class="pct-btn-group">
+                                <button type="button" class="pct-btn" onclick="setOrderPercent(25)">25%</button>
+                                <button type="button" class="pct-btn" onclick="setOrderPercent(50)">50%</button>
+                                <button type="button" class="pct-btn" onclick="setOrderPercent(75)">75%</button>
+                                <button type="button" class="pct-btn" onclick="setOrderPercent(100)">Max</button>
+                            </div>
+
+                            <!-- Cost Breakdown -->
+                            <div class="cost-summary-box">
+                                <div class="cs-row">
+                                    <span>Balance Available</span>
+                                    <strong id="ticketAvailableBal">$500,000.00</strong>
+                                </div>
+                                <div class="cs-row">
+                                    <span>Estimated Price</span>
+                                    <strong id="ticketEstPrice">$178.56</strong>
+                                </div>
+                                <div class="cs-row total">
+                                    <span>Required Amount</span>
+                                    <strong id="ticketTotalAmount" class="text-green">$1,785.60</strong>
+                                </div>
+                            </div>
+
+                            <button class="groww-btn btn-order-submit buy-style" id="btnSubmitOrder" onclick="openOrderConfirmModal()">
+                                <i class="fas fa-check-circle"></i> BUY AAPL
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AVQRL Research AI Recommendation Card -->
+                    <div class="groww-card quantum-recommendation-card mt-4">
+                        <div class="qrc-header">
+                            <div class="qrc-icon"><i class="fas fa-atom"></i></div>
+                            <div>
+                                <h4>AVQRL Quantum Rating</h4>
+                                <span class="qrc-sub">Hybrid Quantum Policy Analysis</span>
+                            </div>
+                        </div>
+                        <div class="qrc-body">
+                            <div class="qrc-score-circle">
+                                <span class="qrc-score-number">87.3</span>
+                                <span class="qrc-score-scale">/ 100</span>
+                            </div>
+                            <div class="qrc-badge strong-buy">STRONG BUY</div>
+                            <p class="qrc-desc">
+                                Variational angle encoding indicates high expected return with minimized covariance volatility on S&P 500 feature set.
+                            </p>
+                            <div class="qrc-meta-rows">
+                                <div class="qmr-row"><span>Optimal Allocation</span><strong>12.5% of Portfolio</strong></div>
+                                <div class="qmr-row"><span>12M Target</span><strong class="text-green">$198.50 (+11.2%)</strong></div>
+                                <div class="qmr-row"><span>Stop Loss</span><strong class="text-red">$168.20 (-5.8%)</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 4: QUANTUM AI ENGINE
+             ============================================================ -->
+        <section id="page-quantum" class="page-view">
+            <div class="quantum-banner-card">
+                <div class="qb-left">
+                    <span class="qb-badge"><i class="fas fa-atom"></i> Variational Quantum RL (AVQRL-PO)</span>
+                    <h2>Interactive Hybrid Quantum-Classical Policy Visualizer</h2>
+                    <p>
+                        Inspect the 5-step framework from the research paper: <strong>Financial Feature Extraction</strong> &rarr; <strong>Portfolio State</strong> S_t={F_t, W_t, R_t, V_t} &rarr; <strong>Angle Encoding</strong> |S_t&lang; &rarr; <strong>Variational Circuit</strong> |&psi;(&theta;)&lang; = U(&theta;)|S_t&lang; &rarr; <strong>Risk-Aware RL Optimization</strong>.
+                    </p>
+                </div>
+                <div class="qb-right">
+                    <button class="groww-btn btn-quantum-run" onclick="runLiveQuantumSimulation()">
+                        <i class="fas fa-play"></i> Run Training Convergence (100 Episodes)
+                    </button>
+                </div>
+            </div>
+
+            <div class="quantum-interactive-grid mt-6">
+                <!-- Circuit Canvas -->
+                <div class="groww-card full-span-card">
+                    <div class="card-title-row">
+                        <div class="title-with-badge">
+                            <h3><i class="fas fa-project-diagram text-purple"></i> Variational Quantum Circuit Ansatz U(&theta;)</h3>
+                            <span class="pill-tag">NISQ Simulation Model</span>
+                        </div>
+                        <div class="circuit-controls-strip">
+                            <div class="slider-inline">
+                                <label>Qubits: <strong id="lblQubitCount">4</strong></label>
+                                <input type="range" id="sliderQubits" min="2" max="6" value="4" oninput="changeCircuitQubits(this.value)">
+                            </div>
+                            <div class="slider-inline">
+                                <label>Depth: <strong id="lblDepthCount">3</strong></label>
+                                <input type="range" id="sliderDepth" min="1" max="5" value="3" oninput="changeCircuitDepth(this.value)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="circuit-canvas-wrapper">
+                        <canvas id="growwCircuitCanvas" width="940" height="260"></canvas>
+                    </div>
+                    <div class="circuit-legend">
+                        <span class="legend-item"><span class="box-dot bg-blue"></span> <strong>H</strong> : Hadamard State Prep</span>
+                        <span class="legend-item"><span class="box-dot bg-purple"></span> <strong>Ry(&theta;) / Rz(&theta;)</strong> : Trainable Rotation Parameters</span>
+                        <span class="legend-item"><span class="box-dot bg-green"></span> <strong>CNOT</strong> : Multi-Qubit Entanglement Ring</span>
+                        <span class="legend-item"><span class="box-dot bg-orange"></span> <strong>Meter</strong> : Pauli-Z Measurement &lang;&sigma;_z&rang;</span>
+                    </div>
+                </div>
+
+                <!-- Reward Function -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-balance-scale text-green"></i> Risk-Aware Reward Formulation</h3>
+                    </div>
+                    <div class="formula-card-groww">
+                        <div class="math-formula">
+                            R<sub>t</sub> = &alpha; &middot; P<sub>t</sub> &minus; &beta; &middot; Risk<sub>t</sub> &minus; &gamma; &middot; C<sub>t</sub>
+                        </div>
+                        <p class="formula-explainer">
+                            Optimizes expected return P<sub>t</sub> against covariance risk penalty Risk<sub>t</sub> and portfolio rebalancing transaction costs C<sub>t</sub>.
+                        </p>
+                    </div>
+                    <div class="hyperparam-sliders">
+                        <div class="h-slider-row">
+                            <div class="hs-info">
+                                <span>&alpha; (Return Maximization Weight)</span>
+                                <strong id="alphaDisplay">1.0</strong>
+                            </div>
+                            <input type="range" id="alphaRange" min="0.1" max="2.0" step="0.1" value="1.0" oninput="updateRewardHyperparams()">
+                        </div>
+                        <div class="h-slider-row">
+                            <div class="hs-info">
+                                <span>&beta; (Market Volatility Penalty)</span>
+                                <strong id="betaDisplay">0.5</strong>
+                            </div>
+                            <input type="range" id="betaRange" min="0.0" max="2.0" step="0.1" value="0.5" oninput="updateRewardHyperparams()">
+                        </div>
+                        <div class="h-slider-row">
+                            <div class="hs-info">
+                                <span>&gamma; (Transaction Cost Penalty)</span>
+                                <strong id="gammaDisplay">0.10</strong>
+                            </div>
+                            <input type="range" id="gammaRange" min="0.0" max="0.5" step="0.05" value="0.1" oninput="updateRewardHyperparams()">
+                        </div>
+                    </div>
+                    <div class="chart-wrapper-reward mt-4">
+                        <canvas id="growwRewardChart" width="400" height="180"></canvas>
+                    </div>
+                </div>
+
+                <!-- Convergence Curve -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-chart-line text-blue"></i> Training Reward Convergence</h3>
+                        <span class="live-dot-tag"><span class="dot"></span> Paper Figure 3</span>
+                    </div>
+                    <div class="convergence-meta-metrics">
+                        <div class="cmm-item">
+                            <span>Episodes</span>
+                            <strong id="simEpisode">100 / 100</strong>
+                        </div>
+                        <div class="cmm-item">
+                            <span>Average Reward</span>
+                            <strong id="simReward" class="text-green">+128.80</strong>
+                        </div>
+                        <div class="cmm-item">
+                            <span>Policy Loss</span>
+                            <strong id="simLoss">0.0018</strong>
+                        </div>
+                        <div class="cmm-item">
+                            <span>Convergence</span>
+                            <strong id="simConv" class="text-purple">100%</strong>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper-convergence mt-4">
+                        <canvas id="growwConvergenceChart" width="400" height="240"></canvas>
+                    </div>
+                </div>
+
+                <!-- Optimized Weights -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-bullseye text-purple"></i> Optimized Weights W* = [w<sub>1</sub>, &hellip;, w<sub>n</sub>]</h3>
+                        <span class="constraint-badge">&sum; w<sub>i</sub> = 1.00 &middot; 0 &le; w<sub>i</sub> &le; 1</span>
+                    </div>
+                    <div class="chart-wrapper-weights">
+                        <canvas id="growwWeightsChart" width="400" height="240"></canvas>
+                    </div>
+                </div>
+
+                <!-- Quantum State Probabilities -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-wave-square text-blue"></i> Output Quantum State Amplitudes |&psi;(&theta;)&lang;</h3>
+                        <span class="sub-text">16 Basis States (2<sup>4</sup>)</span>
+                    </div>
+                    <div class="chart-wrapper-state">
+                        <canvas id="growwStateChart" width="400" height="240"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 5: PORTFOLIO, BOOKED POSITIONS & COMPLETED ORDERS
+             ============================================================ -->
+        <section id="page-portfolio" class="page-view">
+            <!-- Portfolio Top Summary Card -->
+            <div class="portfolio-dashboard-summary">
+                <div class="pds-box main-box">
+                    <span class="pds-label">Total Portfolio Net Worth</span>
+                    <h1 class="pds-amount" id="portfolioMainValue">$1,284,567.89</h1>
+                    <div class="pds-row">
+                        <span class="pds-pill up"><i class="fas fa-arrow-up"></i> +$12,456.78 (+0.98%) 1D Gain</span>
+                        <span class="pds-pill total-up"><i class="fas fa-trophy"></i> +$234,567.89 (+22.34%) Overall Returns</span>
+                    </div>
+                </div>
+
+                <div class="pds-grid-stats">
+                    <div class="stat-tile">
+                        <span>Total Invested Capital</span>
+                        <strong>$1,050,000.00</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Available Cash (<span id="portCashType">Demo</span>)</span>
+                        <strong class="text-blue" id="portCashDisplay">$500,000.00</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Realized / Booked P&L</span>
+                        <strong class="text-green">+$9,240.00</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>AVQRL Sharpe Ratio</span>
+                        <strong class="text-green">1.82</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Tab Navigation: Holdings / Booked Positions / Completed Orders -->
+            <div class="portfolio-tab-switcher-row mt-6">
+                <div class="port-nav-tabs">
+                    <button class="pnt-tab active" id="tabBtnHoldings" onclick="switchPortfolioSubTab('holdings')">
+                        <i class="fas fa-briefcase"></i> Holdings & Active Investments
+                    </button>
+                    <button class="pnt-tab" id="tabBtnBooked" onclick="switchPortfolioSubTab('booked')">
+                        <i class="fas fa-check-double"></i> Booked & Realized P&L
+                    </button>
+                    <button class="pnt-tab" id="tabBtnOrders" onclick="switchPortfolioSubTab('orders')">
+                        <i class="fas fa-receipt"></i> Completed Orders History
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 1: Active Holdings -->
+            <div id="subtab-holdings" class="port-subtab-content active mt-4">
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-list text-green"></i> Active Stock Holdings</h3>
+                        <div class="table-search-pill">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Filter my holdings..." oninput="filterHoldingsTable(this.value)">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="groww-table">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Shares</th>
+                                    <th>Avg Buy Price</th>
+                                    <th>Market Price</th>
+                                    <th>Current Value</th>
+                                    <th>Unrealized Returns (P&L)</th>
+                                    <th>AVQRL Weight</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="holdingsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 2: Booked / Closed Positions -->
+            <div id="subtab-booked" class="port-subtab-content mt-4" style="display:none;">
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <div>
+                            <h3><i class="fas fa-check-double text-purple"></i> Booked Positions (Realized Profit & Loss)</h3>
+                            <span class="sub-text">Completed trade cycles where positions have been successfully closed and profits booked.</span>
+                        </div>
+                        <span class="constraint-badge" style="font-size:0.85rem;">Total Realized: +$9,240.00</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="groww-table">
+                            <thead>
+                                <tr>
+                                    <th>Position ID</th>
+                                    <th>Stock</th>
+                                    <th>Shares</th>
+                                    <th>Entry Price</th>
+                                    <th>Exit Price</th>
+                                    <th>Realized P&L</th>
+                                    <th>Returns %</th>
+                                    <th>Product</th>
+                                    <th>Closed Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookedPositionsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 3: Completed Orders History -->
+            <div id="subtab-orders" class="port-subtab-content mt-4" style="display:none;">
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <div>
+                            <h3><i class="fas fa-receipt text-blue"></i> Order Book & Completed Orders</h3>
+                            <span class="sub-text">Complete chronological ledger of all executed buy and sell orders.</span>
+                        </div>
+                        <button class="groww-btn btn-secondary" onclick="showToast('Exporting trade ledger PDF...', 'info')">
+                            <i class="fas fa-download"></i> Export Trade Book
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="groww-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Symbol</th>
+                                    <th>Type</th>
+                                    <th>Side</th>
+                                    <th>Qty</th>
+                                    <th>Executed Price</th>
+                                    <th>Order Value</th>
+                                    <th>Product</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="completedOrdersTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 6: DEDICATED PROFILE PAGE
+             ============================================================ -->
+        <section id="page-profile" class="page-view">
+            <div class="profile-header-banner">
+                <div class="phb-left">
+                    <div class="profile-large-avatar">NM</div>
+                    <div class="profile-user-details">
+                        <h2>Nirnaya Mula</h2>
+                        <p class="profile-email"><i class="far fa-envelope"></i> 2303a51060@sru.edu.in &bull; <i class="fas fa-phone"></i> +91 98765 43210</p>
+                        <div class="profile-meta-tags">
+                            <span class="p-badge verified"><i class="fas fa-circle-check"></i> KYC VERIFIED</span>
+                            <span class="p-badge pro"><i class="fas fa-award"></i> PRO RESEARCH TRADER</span>
+                            <span class="p-badge org"><i class="fas fa-building-columns"></i> SR University, Warangal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="phb-right">
+                    <button class="groww-btn btn-primary" onclick="openAddMoneyModal()">
+                        <i class="fas fa-plus"></i> Add Money
+                    </button>
+                    <button class="groww-btn btn-outline" onclick="openWithdrawModal()">
+                        <i class="fas fa-arrow-up-from-bracket"></i> Withdraw
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Info Grid -->
+            <div class="profile-grid mt-6">
+                <!-- Card 1: Account & Wallets Balance Overview -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-wallet text-green"></i> Wallet & Account Balances</h3>
+                    </div>
+                    <div class="wallet-dual-display">
+                        <div class="wdd-tile real">
+                            <div class="wdd-top">
+                                <span>Real Trading Wallet</span>
+                                <span class="badge-real">ORIGINAL</span>
+                            </div>
+                            <div class="wdd-amount" id="profRealBal">$25,480.00</div>
+                            <p class="wdd-sub">Real funds available for instant bank withdrawal and live trading.</p>
+                            <button class="groww-btn btn-secondary btn-sm" onclick="setWalletMode('real'); openAddMoneyModal();">
+                                <i class="fas fa-plus"></i> Add Real Money
+                            </button>
+                        </div>
+
+                        <div class="wdd-tile demo">
+                            <div class="wdd-top">
+                                <span>Demo / Paper Trading</span>
+                                <span class="badge-demo">PRACTICE</span>
+                            </div>
+                            <div class="wdd-amount" id="profDemoBal">$500,000.00</div>
+                            <p class="wdd-sub">Virtual sandbox capital for testing AVQRL Quantum strategies risk-free.</p>
+                            <button class="groww-btn btn-secondary btn-sm" onclick="resetDemoBalance()">
+                                <i class="fas fa-rotate-left"></i> Reset to $500k
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: KYC & Demat Details -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-id-card text-blue"></i> KYC & Demat Profile</h3>
+                        <span class="p-badge verified"><i class="fas fa-check"></i> Active</span>
+                    </div>
+                    <div class="info-list-groww">
+                        <div class="il-row"><span>PAN Number</span><strong>ABCDE1234F</strong></div>
+                        <div class="il-row"><span>Demat Account ID</span><strong>QT-889201948</strong></div>
+                        <div class="il-row"><span>Depository</span><strong>NSDL &middot; Central Depository</strong></div>
+                        <div class="il-row"><span>Account Status</span><strong class="text-green">Active & Approved</strong></div>
+                        <div class="il-row"><span>Member Since</span><strong>October 2024</strong></div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Linked Bank Accounts -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-building-columns text-purple"></i> Linked Bank Accounts</h3>
+                        <button class="link-btn" onclick="showToast('Linking new bank account portal opened', 'info')">+ Add Bank</button>
+                    </div>
+                    <div class="bank-accounts-list">
+                        <div class="bank-item">
+                            <div class="bank-icon-box"><i class="fas fa-building-columns"></i></div>
+                            <div class="bank-text">
+                                <strong>HDFC Bank Ltd.</strong>
+                                <span>•••• •••• 4892 &middot; Primary Account</span>
+                            </div>
+                            <span class="p-badge verified"><i class="fas fa-check"></i> Verified</span>
+                        </div>
+
+                        <div class="bank-item mt-2">
+                            <div class="bank-icon-box"><i class="fas fa-building-columns"></i></div>
+                            <div class="bank-text">
+                                <strong>State Bank of India</strong>
+                                <span>•••• •••• 9012 &middot; Secondary</span>
+                            </div>
+                            <span class="p-badge verified"><i class="fas fa-check"></i> Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Security & Reports -->
+                <div class="groww-card">
+                    <div class="card-title-row">
+                        <h3><i class="fas fa-lock text-green"></i> Security & Statements</h3>
+                    </div>
+                    <div class="security-list">
+                        <div class="sec-row">
+                            <div>
+                                <strong>Two-Factor Authentication (2FA)</strong>
+                                <span>Secured via Authenticator App</span>
+                            </div>
+                            <span class="p-badge verified">ENABLED</span>
+                        </div>
+                        <div class="sec-row mt-2">
+                            <div>
+                                <strong>Annual Tax & P&L Statement</strong>
+                                <span>Financial Year 2025–2026</span>
+                            </div>
+                            <button class="groww-btn btn-secondary btn-sm" onclick="showToast('Downloading Tax Statement PDF...', 'info')">
+                                <i class="fas fa-download"></i> PDF
+                            </button>
+                        </div>
+                        <div class="sec-row mt-2">
+                            <div>
+                                <strong>AVQRL Quantum Performance Ledger</strong>
+                                <span>Algorithm decision audit trails</span>
+                            </div>
+                            <button class="groww-btn btn-secondary btn-sm" onclick="showToast('Exporting Quantum Audit Log CSV...', 'info')">
+                                <i class="fas fa-file-csv"></i> CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 7: DEDICATED CUSTOMER CARE & SUPPORT PAGE
+             ============================================================ -->
+        <section id="page-customer" class="page-view">
+            <div class="customer-hero-card">
+                <div>
+                    <span class="qb-badge"><i class="fas fa-headset"></i> 24x7 Customer Care</span>
+                    <h2>How can we help you today?</h2>
+                    <p>Get instant assistance with trading, your real/demo wallet, AVQRL Quantum models, or submit an official support ticket.</p>
+                </div>
+                <div class="contact-pill-box">
+                    <div class="cp-item"><i class="fas fa-phone"></i> <strong>1800-QUANTUM-TRADE</strong></div>
+                    <div class="cp-item"><i class="far fa-envelope"></i> <strong>support@quantumtrade.com</strong></div>
+                </div>
+            </div>
+
+            <!-- Support Categories Grid -->
+            <div class="support-categories-grid mt-6">
+                <div class="support-cat-card" onclick="showToast('Frequently asked questions about deposits opened', 'info')">
+                    <div class="scc-icon bg-green"><i class="fas fa-wallet"></i></div>
+                    <h4>Funds & Deposits</h4>
+                    <p>Adding money, withdrawals, bank linking, UPI failures and balance verification.</p>
+                </div>
+
+                <div class="support-cat-card" onclick="showToast('Trading & F&O execution guide opened', 'info')">
+                    <div class="scc-icon bg-blue"><i class="fas fa-chart-line"></i></div>
+                    <h4>Trading & Orders</h4>
+                    <p>Market and limit orders, intraday squaring off, delivery settlements and margins.</p>
+                </div>
+
+                <div class="support-cat-card" onclick="showToast('AVQRL Quantum Algorithm documentation loaded', 'info')">
+                    <div class="scc-icon bg-purple"><i class="fas fa-atom"></i></div>
+                    <h4>Quantum AI Engine</h4>
+                    <p>Variational circuit parameters, risk-aware reward tuning, and portfolio weights.</p>
+                </div>
+
+                <div class="support-cat-card" onclick="showToast('KYC & Account security guide opened', 'info')">
+                    <div class="scc-icon bg-orange"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Account & KYC</h4>
+                    <p>Profile verification, PAN update, Demat transfer, and password resets.</p>
+                </div>
+            </div>
+
+            <!-- Two-Column Layout: Support Ticket Form & Active Tickets / AI Chat -->
+            <div class="content-columns mt-6">
+                <!-- Support Ticket Submission Form -->
+                <div class="col-left">
+                    <div class="groww-card">
+                        <div class="card-title-row">
+                            <h3><i class="fas fa-ticket text-green"></i> Submit a Support Request</h3>
+                            <span class="sub-text">Average response time: <strong>&lt; 15 mins</strong></span>
+                        </div>
+
+                        <form class="ticket-form-groww" onsubmit="handleSupportTicketSubmit(event)">
+                            <div class="form-field">
+                                <label>Help Topic / Category</label>
+                                <select class="groww-select" id="ticketCategory">
+                                    <option value="Wallet">Wallet & Funds (Add/Withdraw Money)</option>
+                                    <option value="Trading">Stock Trading & Order Execution</option>
+                                    <option value="Quantum AI">AVQRL Quantum Model & Strategy</option>
+                                    <option value="Account">KYC & Account Settings</option>
+                                    <option value="Other">Other Inquiries</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label>Subject</label>
+                                <input type="text" class="groww-input" id="ticketSubject" placeholder="Brief summary of your question..." required>
+                            </div>
+
+                            <div class="form-field">
+                                <label>Detailed Description</label>
+                                <textarea class="groww-input" id="ticketMessage" rows="4" style="height:auto; padding:10px;" placeholder="Please describe what you need help with..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="groww-btn btn-primary" style="width:100%;">
+                                <i class="fas fa-paper-plane"></i> Submit Ticket
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Active Tickets & AI Assistant Box -->
+                <div class="col-right">
+                    <div class="groww-card">
+                        <div class="card-title-row">
+                            <h3><i class="fas fa-clock-rotate-left text-blue"></i> Your Recent Tickets</h3>
+                        </div>
+                        <div class="recent-tickets-list" id="customerTicketsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quantum AI Quick Assistant Card -->
+                    <div class="groww-card mt-4">
+                        <div class="card-title-row">
+                            <h3><i class="fas fa-robot text-purple"></i> Quantum AI Chatbot</h3>
+                            <span class="live-dot-tag"><span class="dot"></span> Online</span>
+                        </div>
+                        <div class="ai-chat-preview">
+                            <div class="chat-msg ai">
+                                <strong>Quantum Bot:</strong> Hello Nirnaya! How can I assist you with your S&P 500 trading or AVQRL quantum optimization today?
+                            </div>
+                        </div>
+                        <div class="chat-input-row mt-2">
+                            <input type="text" class="groww-input" id="aiChatInput" placeholder="Ask about stocks, quantum models, or deposits..." onkeydown="if(event.key==='Enter') sendQuickChatMessage()">
+                            <button class="groww-btn btn-primary" style="padding:0 16px;" onclick="sendQuickChatMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+         MODAL 1: ADD MONEY (Original Real Account vs Demo Account)
+         ============================================================ -->
+    <div class="groww-modal-overlay" id="addMoneyModal" style="display:none;">
+        <div class="groww-modal">
+            <div class="modal-header">
+                <div class="modal-title-with-badge">
+                    <h3><i class="fas fa-wallet text-green"></i> Add Funds</h3>
+                    <span class="modal-badge-groww" id="modalTargetAccountBadge">Demo Account</span>
+                </div>
+                <button class="modal-close-btn" onclick="closeAddMoneyModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Amount input -->
+                <div class="form-field">
+                    <label>Deposit Amount ($)</label>
+                    <input type="number" id="depositAmountInput" class="groww-input" value="1000" min="10" step="50" style="font-size:1.4rem; font-family:'JetBrains Mono'; font-weight:700;">
+                </div>
+
+                <!-- Quick amount chips -->
+                <div class="pct-btn-group">
+                    <button type="button" class="pct-btn" onclick="setDepositAmount(500)">+$500</button>
+                    <button type="button" class="pct-btn" onclick="setDepositAmount(1000)">+$1,000</button>
+                    <button type="button" class="pct-btn" onclick="setDepositAmount(5000)">+$5,000</button>
+                    <button type="button" class="pct-btn" onclick="setDepositAmount(10000)">+$10,000</button>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div class="form-field mt-4">
+                    <label>Select Payment Method</label>
+                    <div class="payment-methods-grid">
+                        <label class="pm-tile active">
+                            <input type="radio" name="payMethod" value="UPI" checked>
+                            <i class="fas fa-mobile-screen-button text-green"></i>
+                            <span>Instant UPI / GPay</span>
+                        </label>
+                        <label class="pm-tile">
+                            <input type="radio" name="payMethod" value="NetBanking">
+                            <i class="fas fa-building-columns text-blue"></i>
+                            <span>HDFC NetBanking</span>
+                        </label>
+                        <label class="pm-tile">
+                            <input type="radio" name="payMethod" value="Card">
+                            <i class="fas fa-credit-card text-purple"></i>
+                            <span>Debit / Credit Card</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="cost-summary-box mt-4">
+                    <div class="cs-row">
+                        <span>Current Wallet Balance</span>
+                        <strong id="modalCurBalance">$500,000.00</strong>
+                    </div>
+                    <div class="cs-row">
+                        <span>Deposit Fee</span>
+                        <strong class="text-green">FREE ($0.00)</strong>
+                    </div>
+                    <div class="cs-row total">
+                        <span>New Updated Balance</span>
+                        <strong id="modalNewBalance" class="text-green">$501,000.00</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="groww-btn btn-secondary" onclick="closeAddMoneyModal()">Cancel</button>
+                <button class="groww-btn btn-primary" onclick="confirmDepositFunds()">
+                    <i class="fas fa-shield-check"></i> Add Funds Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 2: ORDER CONFIRMATION
+         ============================================================ -->
+    <div class="groww-modal-overlay" id="orderConfirmModal" style="display:none;">
+        <div class="groww-modal">
+            <div class="modal-header">
+                <div class="modal-title-with-badge">
+                    <h3 id="modalOrderSideTitle">BUY AAPL</h3>
+                    <span class="modal-badge-groww" id="modalOrderProduct">Delivery</span>
+                </div>
+                <button class="modal-close-btn" onclick="closeOrderConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-stock-preview">
+                    <div class="msp-logo" id="modalStockLogo">A</div>
+                    <div>
+                        <strong id="modalStockName">Apple Inc.</strong>
+                        <span id="modalStockExchange">NASDAQ &middot; Tech</span>
+                    </div>
+                </div>
+
+                <div class="modal-summary-rows">
+                    <div class="ms-row">
+                        <span>Trading Wallet Mode</span>
+                        <strong id="modalWalletModeLabel" class="text-blue">Demo Account</strong>
+                    </div>
+                    <div class="ms-row">
+                        <span>Shares to Trade</span>
+                        <strong id="modalOrderShares">10</strong>
+                    </div>
+                    <div class="ms-row">
+                        <span>Execution Price</span>
+                        <strong id="modalOrderPrice">$178.56</strong>
+                    </div>
+                    <div class="ms-row">
+                        <span>Order Type</span>
+                        <strong id="modalOrderType">Market</strong>
+                    </div>
+                    <div class="ms-row">
+                        <span>Brokerage & Charges</span>
+                        <strong class="text-green">FREE ($0.00)</strong>
+                    </div>
+                    <div class="ms-row total-highlight">
+                        <span>Total Payable</span>
+                        <strong id="modalOrderTotal" class="text-green">$1,785.60</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="groww-btn btn-secondary" onclick="closeOrderConfirmModal()">Cancel</button>
+                <button class="groww-btn btn-primary" id="btnFinalExecuteOrder" onclick="executeConfirmedTrade()">
+                    Confirm & Execute Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="groww-toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/trading.js"></script>
+    <script src="js/quantum.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
