@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Quantum Trade | AVQRL-PO Intelligent Stock Trading & Portfolio Platform
 
 An institutional-grade, modern financial trading and portfolio management web application inspired by **Groww's clean light design language**, integrated with the breakthrough research paper:
@@ -84,3 +85,7 @@ An institutional-grade, modern financial trading and portfolio management web ap
 ```bash
 npm start
 ```
+=======
+# Capstone_project
+A Variational Quantum Reinforcement Learning Framework for Adaptive Portfolio Optimization in Dynamic Financial Markets (AVQRL-PO)
+>>>>>>> f5938a193219285e841b64c2fac50c7bf4b41f69
