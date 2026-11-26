@@ -1,5 +1,4 @@
-# Quantum Trade | AVQRL-PO Intelligent Stock Trading & Portfolio Platform
-
+# A Variational Quantum Reinforcement Learning Framework for Adaptive Portfolio Optimization in Dynamic Financial Markets (AVQRL-PO)
 An institutional-grade, modern financial trading and portfolio management web application inspired by **Groww's clean light design language**, integrated with the breakthrough research paper:
 
 > **"A Variational Quantum Reinforcement Learning Framework for Adaptive Portfolio Optimization in Dynamic Financial Markets"**  
